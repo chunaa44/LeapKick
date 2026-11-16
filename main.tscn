@@ -140,7 +140,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c8j4n"]
-size = Vector2(25, 25)
+size = Vector2(13, 13)
 
 [node name="Main" type="Node2D" unique_id=59799146]
 script = ExtResource("1_0xm2m")
@@ -174,7 +174,9 @@ shape = SubResource("RectangleShape2D_14egd")
 position = Vector2(2, -9)
 scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_m3mo6")
-animation = &"idle"
+animation = &"dive"
+frame = 2
+frame_progress = 1.0
 
 [node name="HitBurst" type="CPUParticles2D" parent="Player1" unique_id=1545628173]
 z_index = 5

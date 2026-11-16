@@ -41,7 +41,7 @@ func _ready():
 	start_facing = facing
 
 	# the foot box is placed in the editor for the right-facing pose,
-	# we only mirror it when facing left
+	# only mirror it when facing left
 	foot_base_x = foot_box.position.x
 	update_foot_side()
 
