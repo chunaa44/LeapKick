@@ -34,7 +34,12 @@ var intro_token = 0
 @onready var winner_label = %WinnerLabel
 @onready var rematch_button = %RematchButton
 
+const PIP_SPACING = 24.0
+
 func _ready():
+	for row in [p1_pips, p2_pips]:
+		row.custom_minimum_size = Vector2(WIN_SCORE * PIP_SPACING, PIP_SPACING)
+		row.draw.connect(draw_pips.bind(row))
 	# run after the players have moved this frame
 	process_physics_priority = 1
 	start_new_round()
@@ -257,16 +262,22 @@ func update_timer_label():
 func update_score():
 	p1_name.text = $Player1.char_name
 	p2_name.text = $Player2.char_name
-	p1_pips.text = make_pips(score1)
-	p2_pips.text = make_pips(score2)
+	p1_pips.queue_redraw()
+	p2_pips.queue_redraw()
 
 	# name color matches the character's color
 	p1_name.add_theme_color_override("font_color", $Player1.body_color)
 	p2_name.add_theme_color_override("font_color", $Player2.body_color)
 
-func make_pips(score):
-	# filled circles for points won, empty ones for points left
-	return "●".repeat(score) + "○".repeat(WIN_SCORE - score)
+func draw_pips(row: Control):
+	var score = score1 if row == p1_pips else score2
+	var color = row.get_theme_color("font_color", "Label")
+	for i in range(WIN_SCORE):
+		var center = Vector2((i + 0.5) * PIP_SPACING, row.size.y / 2)
+		if i < score:
+			row.draw_circle(center, 9.0, color, true, -1.0, true)
+		else:
+			row.draw_circle(center, 8.0, color, false, 2.0, true)
 
 func _on_rematch_button_pressed():
 	score1 = 0
